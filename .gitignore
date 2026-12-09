@@ -1,0 +1,8 @@
+data/*
+!data/.gitkeep
+results/sim/
+results/dev_sim/
+__pycache__/
+*.vcf.gz
+*.jar
+logs/

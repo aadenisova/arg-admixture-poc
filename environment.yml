@@ -1,0 +1,5 @@
+name: argpoc
+channels: [conda-forge, bioconda]
+dependencies: [python=3.12, numpy, scipy, pandas, scikit-learn, matplotlib, pyyaml, cyvcf2, bcftools, htslib, plink2, admixture, openjdk=17, rfmix, pip, {pip: [msprime, tsinfer, tsdate, tskit]}]
+# FLARE:  download flare.jar from https://github.com/browning-lab/flare (releases); export FLARE_JAR=/path/flare.jar
+# Relate: https://myersgroup.github.io/relate/ (binary); see scripts/02b_relate.sh

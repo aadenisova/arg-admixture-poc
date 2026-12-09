@@ -1,0 +1,17 @@
+# ---- proof-of-concept configuration (small & fast) ----
+seed: 1
+panel: data/panel_DEV.npz            # produced by 00_get_data.sh (real 1000G) or dev_stub_data.py (DEV ONLY)
+pops: [YRI, CEU, CHB]
+n_ref_per_pop: 40                # individuals per pop in REFERENCE panel (given to every method)
+n_founders_per_pop: 40           # DISJOINT individuals used as founders of admixed pop (no leakage)
+n_admixed_ind: 20                # diploid admixed individuals per scenario
+n_replicates: 1                  # independent chromosome replicates per scenario
+Ne_admixed: 500                  # admixed pop size for the haplotype-level mosaic simulation
+recomb_cM_per_Mb: 1.0            # replace with HapMap/1000G map via map_file
+map_file: null
+scenarios:                       # single-pulse admixture, T generations ago
+  - {name: 2way_YRI_CEU_50_50_T10, T: 10, props: {YRI: 0.5, CEU: 0.5}}
+  - {name: 2way_YRI_CEU_80_20_T10, T: 10, props: {YRI: 0.8, CEU: 0.2}}
+  - {name: 2way_YRI_CEU_50_50_T50, T: 50, props: {YRI: 0.5, CEU: 0.5}}
+  - {name: 3way_YRI_CEU_CHB_T10,   T: 10, props: {YRI: 0.5, CEU: 0.3, CHB: 0.2}}
+  - {name: 3way_YRI_CEU_CHB_T50,   T: 50, props: {YRI: 0.5, CEU: 0.3, CHB: 0.2}}
