@@ -8,3 +8,4 @@ __pycache__/
 logs/
 results_close/sim/
 results_*/sim/
+data_close/*

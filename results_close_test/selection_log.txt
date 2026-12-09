@@ -1,4 +1,26 @@
-  File "/home/a/aleksandra-denisova/arg/poc_src/arg-admixture-poc/scripts/07_select_window.py", line 51
-    fig.text(0.01, -0.08, "\n".join(textwrap.wrap(f"Fig 8. Held-out TEST set (new seed, new reference/founder split, {len(R)} datasets, CEU/FIN/TSI). The GNN window was chosen on a separate VALIDATION set (global best = {glob_w} kb; per-T best = {", ".join(f"T{t}: {w} kb" for t, w in perT.items())}); the multi-scale ensemble and the tract-length rule were fixed beforehand. Bars: mean ± SD over replicates. FLARE was run on the same test data. Dotted: majority-class level (uses truth).", 190)), fontsize=7.5, va="top", color="#333")
-                                                                                                                                                                                                                                                        ^
-SyntaxError: f-string: expecting '}'
+VALIDATION: global best 2000 | per-T best {10: '2000', 50: '2000'} | tract-length rule {10: '1000', 50: '200'}
+T             10     50
+window_kb              
+100        0.549  0.507
+1000       0.652  0.545
+200        0.583  0.530
+2000       0.660  0.549
+250        0.595  0.533
+500        0.628  0.544
+multi      0.566  0.522
+TEST (n=25 datasets)
+                                      mean     se  diff_vs_FLARE  diff_se wins/n
+ARG+HMM 50 kb (old)                  0.506  0.006         -0.073    0.021   8/25
+ARG+HMM global-val window (2000 kb)  0.606  0.017          0.027    0.017  17/25
+ARG+HMM per-T val window             0.606  0.017          0.027    0.017  17/25
+ARG+HMM tract-length rule            0.603  0.016          0.023    0.015  16/25
+ARG+HMM multi-scale                  0.557  0.009         -0.023    0.019  10/25
+FLARE                                0.580  0.023            NaN      NaN    NaN
+majority                             0.549  0.029            NaN      NaN    NaN
+                        ARG+HMM 50 kb (old)  ARG+HMM global-val window (2000 kb)  ARG+HMM per-T val window  ARG+HMM tract-length rule  ARG+HMM multi-scale  FLARE  majority
+scenario                                                                                                                                                                   
+2way_CEU_FIN_50_50_T10                0.530                                0.662                     0.662                      0.675                0.593  0.701     0.581
+2way_CEU_FIN_50_50_T50                0.518                                0.602                     0.602                      0.571                0.565  0.508     0.547
+2way_CEU_FIN_80_20_T10                0.502                                0.712                     0.712                      0.685                0.573  0.661     0.786
+3way_CEU_FIN_TSI_T10                  0.501                                0.563                     0.563                      0.568                0.542  0.572     0.413
+3way_CEU_FIN_TSI_T50                  0.480                                0.493                     0.493                      0.515                0.509  0.456     0.421
