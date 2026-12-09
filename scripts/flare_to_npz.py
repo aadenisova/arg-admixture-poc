@@ -12,5 +12,13 @@ for r in v:
     if j is None: continue
     for h, k in enumerate(("AN1", "AN2")):
         C[h::2, j] = [lut[int(x)] for x in r.format(k).ravel()]
-assert (C >= 0).all(), "some sites missing in FLARE output"
+# FLARE only calls markers passing its internal MAF/MAC filters: carry ancestry to dropped sites from the nearest called marker
+called = np.where(C[0] >= 0)[0]; assert len(called) > 0, "no FLARE calls"
+miss = np.where(C[0] < 0)[0]
+if len(miss):
+    j = np.searchsorted(pos[called], pos[miss]); j = np.clip(j, 1, len(called) - 1)
+    near = np.where(np.abs(pos[called[j]] - pos[miss]) < np.abs(pos[called[j - 1]] - pos[miss]), called[j], called[j - 1])
+    C[:, miss] = C[:, near]
+print("FLARE called", len(called), "of", len(pos), "sites; filled", len(miss))
+assert (C >= 0).all()
 np.savez_compressed(out, calls=C, secs=secs)

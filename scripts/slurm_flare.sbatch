@@ -1,9 +1,9 @@
 #!/bin/bash
 #SBATCH -J argflare
-#SBATCH -p short
+#SBATCH -p compute
 #SBATCH -c 4
 #SBATCH --mem=24G
-#SBATCH -t 02:00:00
+#SBATCH -t 03:00:00
 #SBATCH -o logs/flare_%j.out
 set -euo pipefail
 export PATH=$HOME/programs/mm/root/envs/argpoc/bin:$PATH FLARE_JAR=$HOME/programs/flare/flare.jar

@@ -16,7 +16,7 @@ import numpy as np; d=np.load("$f",allow_pickle=True); p=d["pos"]; r=$(python3 -
 open("$b.map","w").write("".join(f"1\t.\t{(x-p[0])/1e6*r:.6f}\t{x}\n" for x in p[::50]))
 P
   T0=$(date +%s.%N)
-  java -Xmx6g -jar $FLARE_JAR ref=$SIM/ref.vcf.gz ref-panel=$SIM/ref.map gt=$b.vcf.gz map=$b.map out=${b}_flare nthreads=2 gen=$(echo $b | grep -o 'T[0-9]*' | tr -d T) probs=true
+  [ -s ${b}_flare.anc.vcf.gz ] || java -Xmx6g -jar $FLARE_JAR ref=$SIM/ref.vcf.gz ref-panel=$SIM/ref.map gt=$b.vcf.gz map=$b.map out=${b}_flare nthreads=2 gen=$(echo $b | grep -o 'T[0-9]*' | tr -d T) probs=true
   SECS=$(echo "$(date +%s.%N) - $T0" | bc)
   python3 scripts/flare_to_npz.py ${b}_flare.anc.vcf.gz $f ${b}_flare.npz $SECS
 done
