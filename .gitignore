@@ -6,3 +6,4 @@ __pycache__/
 *.vcf.gz
 *.jar
 logs/
+results_close/sim/
