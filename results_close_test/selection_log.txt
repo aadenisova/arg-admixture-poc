@@ -1,0 +1,4 @@
+  File "/home/a/aleksandra-denisova/arg/poc_src/arg-admixture-poc/scripts/07_select_window.py", line 51
+    fig.text(0.01, -0.08, "\n".join(textwrap.wrap(f"Fig 8. Held-out TEST set (new seed, new reference/founder split, {len(R)} datasets, CEU/FIN/TSI). The GNN window was chosen on a separate VALIDATION set (global best = {glob_w} kb; per-T best = {", ".join(f"T{t}: {w} kb" for t, w in perT.items())}); the multi-scale ensemble and the tract-length rule were fixed beforehand. Bars: mean ± SD over replicates. FLARE was run on the same test data. Dotted: majority-class level (uses truth).", 190)), fontsize=7.5, va="top", color="#333")
+                                                                                                                                                                                                                                                        ^
+SyntaxError: f-string: expecting '}'

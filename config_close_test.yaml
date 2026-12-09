@@ -1,0 +1,17 @@
+# held-out test set (seed 4), same panel and scenarios as config_close.yaml
+seed: 4
+panel: data_close/panel.npz
+pops: [CEU, FIN, TSI]            # N-W Europe, Finnic, S Europe (pairwise Fst ~0.005-0.008)
+n_ref_per_pop: 40
+n_founders_per_pop: 40
+n_admixed_ind: 20
+n_replicates: 5
+Ne_admixed: 2000                 # larger than the distant-pop run (500) -> less drift in realised proportions
+recomb_cM_per_Mb: 1.0
+map_file: null
+scenarios:
+  - {name: 2way_CEU_FIN_50_50_T10, T: 10, props: {CEU: 0.5, FIN: 0.5}}
+  - {name: 2way_CEU_FIN_80_20_T10, T: 10, props: {CEU: 0.8, FIN: 0.2}}
+  - {name: 2way_CEU_FIN_50_50_T50, T: 50, props: {CEU: 0.5, FIN: 0.5}}
+  - {name: 3way_CEU_FIN_TSI_T10,   T: 10, props: {CEU: 0.4, FIN: 0.3, TSI: 0.3}}
+  - {name: 3way_CEU_FIN_TSI_T50,   T: 50, props: {CEU: 0.4, FIN: 0.3, TSI: 0.3}}

@@ -7,3 +7,4 @@ __pycache__/
 *.jar
 logs/
 results_close/sim/
+results_*/sim/

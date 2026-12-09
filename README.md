@@ -93,3 +93,32 @@ At 500 kb–1 Mb ARG+HMM (0.63) is close to FLARE (0.647). Per scenario at 500 k
 - 3-way T50 is near chance for all methods (tracts ~2.7 Mb on a 20 Mb chromosome, close sources, 40 reference haplotypes per population).
 - Still easy in other respects: perfect phasing, true T given, uniform map, only one 20 Mb region, 40 reference haplotypes per population.
 - Implementation notes: the large-window GNN is computed on a tsinfer ARG without dating (GNN uses topology only); the main-run (50 kb) ARG used tsdate.
+
+---
+# Part 3 — choosing the GNN window without peeking (held-out validation → test)
+
+Part 2 picked the window by looking at the scored simulations (optimistic). Here selection is done properly (`scripts/slurm_heldout.sh`, `scripts/07_select_window.py`):
+- **validation set** (seed 3, 15 datasets): only window sweep; the window is chosen here;
+- **test set** (seed 4, **new** reference/founder split, 25 datasets): every method incl. FLARE; the rules below are scored here only.
+Rules compared: global best window on validation; best per T on validation; **tract-length rule fixed beforehand** (window = expected tract length / 10, i.e. 1 Mb for T=10, 200 kb for T=50; no tuning at all); multi-scale ensemble (100–2000 kb, fixed beforehand); old 50 kb.
+
+**Validation:** accuracy rises monotonically with window size (ARG+HMM, T=10: 0.52 @50 kb → 0.66 @2 Mb; T=50: 0.49 → 0.55). Best = 2 Mb for both T, i.e. **the edge of the searched grid** (the true optimum may be larger, and 2 Mb windows on a 20 Mb chromosome mean only ~10 windows per haplotype). Multi-scale is worse than the best single window.
+
+**Test (25 datasets, mean ± SE):**
+| method | accuracy | diff vs FLARE (± SE) | datasets where better than FLARE |
+|---|---|---|---|
+| ARG+HMM 50 kb (old) | 0.506 ± 0.006 | −0.073 ± 0.021 | 8/25 |
+| **ARG+HMM, window chosen on validation (2 Mb)** | **0.606 ± 0.017** | +0.027 ± 0.017 | 17/25 |
+| ARG+HMM, tract-length rule (no tuning) | 0.603 ± 0.016 | +0.023 ± 0.015 | 16/25 |
+| ARG+HMM multi-scale | 0.557 ± 0.009 | −0.023 ± 0.019 | 10/25 |
+| FLARE | 0.580 ± 0.023 | – | – |
+| majority-class level (uses truth) | 0.549 ± 0.029 | – | – |
+
+![heldout](results_close_test/figures/fig8_heldout_window.png)
+
+**Interpretation**
+- The gain from larger windows **replicates on independent data**, and a rule that uses no data at all (tract length / 10) performs as well as the tuned window: the window size is a principled function of tract length, not an artefact of tuning.
+- ARG+HMM ends **nominally above FLARE (+0.027), but only 1.6 SE, 17/25 datasets: not statistically significant**. Honest summary: *on close European populations ARG+HMM is comparable to FLARE*, not better.
+- **Everything is weak here.** All methods are only a few points above the majority-class level (0.55), and in the 80/20 scenario all are *below* it (ARG+HMM 0.71, FLARE 0.66 vs 0.79). Per-site accuracy hides this; balanced accuracy / per-population recall for the ARG variants should be reported next (the sweep script currently stores only accuracy).
+- With 1–2 Mb windows the method mostly smooths over short tracts; on a 20 Mb chromosome with T=10 true tracts are ~8–12 Mb, so this works, but for older admixture (T=50, ~3 Mb tracts) or full-size chromosomes the best window must be re-validated.
+- Caveats unchanged: perfect phasing, true T given, uniform map, 40 reference haplotypes per population, a single 20 Mb region.

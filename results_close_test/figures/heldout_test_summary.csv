@@ -1,0 +1,8 @@
+,mean,se,diff_vs_FLARE,diff_se,wins/n
+ARG+HMM 50 kb (old),0.5063,0.006,-0.0734,0.0213,8/25
+ARG+HMM global-val window (2000 kb),0.6064,0.0173,0.0268,0.0168,17/25
+ARG+HMM per-T val window,0.6064,0.0173,0.0268,0.0168,17/25
+ARG+HMM tract-length rule,0.6028,0.0157,0.0231,0.0146,16/25
+ARG+HMM multi-scale,0.5565,0.0085,-0.0231,0.0191,10/25
+FLARE,0.5797,0.0229,,,
+majority,0.5493,0.0287,,,
